@@ -1,0 +1,5 @@
+import { Bell, ChevronDown, Menu, Search } from 'lucide-react'
+
+export default function Topbar({ user, onMenu, onSignOut, search, setSearch }) {
+  return <header className="topbar"><button className="icon-button menu-toggle" onClick={onMenu} aria-label="Open menu"><Menu size={20} /></button><label className="top-search"><Search size={17} /><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search your campus..." aria-label="Search campus content" /><kbd>⌘ K</kbd></label><div className="topbar-right"><button className="icon-button notification-button" aria-label="Notifications"><Bell size={19} /><i /></button><span className="topbar-divider" /><button className="profile-button" onClick={onSignOut} title="Sign out"><span className="avatar">{user.name.split(' ').map(part => part[0]).slice(0, 2).join('')}</span><span className="profile-copy"><strong>{user.name}</strong><small>{user.role === 'admin' ? 'Administrator' : 'Student'}</small></span><ChevronDown size={15} className="profile-chevron" /></button></div></header>
+}
